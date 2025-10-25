@@ -1,0 +1,10 @@
+[
+  {
+    "id": "1761332093899",
+    "name": "Chinmayi",
+    "email": "you@example.com",
+    "salt": "98103989f9788a882cd1ec6710731fe5",
+    "hash": "550e4287e1ac61be2069b09ff3d075c74964986d4d71014954d54afd79f7504e46abfa3d0bc028a2b755ce12f3d0efc47bdfb6f161d1d65f4a35d88341a7f32b",
+    "createdAt": "2025-10-24T18:54:54.056Z"
+  }
+]
