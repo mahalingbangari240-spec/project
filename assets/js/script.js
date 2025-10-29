@@ -3,15 +3,11 @@
 /**
  * element toggle function
  */
-
 const elemToggleFunc = function (elem) { elem.classList.toggle("active"); }
-
-
 
 /**
  * navbar toggle
  */
-
 const navbar = document.querySelector("[data-navbar]");
 const overlay = document.querySelector("[data-overlay]");
 const navCloseBtn = document.querySelector("[data-nav-close-btn]");
@@ -23,13 +19,11 @@ const navElemArr = [overlay, navCloseBtn, navOpenBtn];
 /**
  * close navbar when click on any navbar link
  */
-
 for (let i = 0; i < navbarLinks.length; i++) { navElemArr.push(navbarLinks[i]); }
 
 /**
- * addd event on all elements for toggling navbar
+ * add event on all elements for toggling navbar
  */
-
 for (let i = 0; i < navElemArr.length; i++) {
   navElemArr[i].addEventListener("click", function () {
     elemToggleFunc(navbar);
@@ -37,12 +31,9 @@ for (let i = 0; i < navElemArr.length; i++) {
   });
 }
 
-
-
 /**
  * header active state
  */
-
 const header = document.querySelector("[data-header]");
 
 window.addEventListener("scroll", function () {
@@ -51,237 +42,102 @@ window.addEventListener("scroll", function () {
 }); 
 
 
-/* ----------------------- */
-/* Enquiry modal & submit  */
-/* ----------------------- */
-
-// open modal from hero button (only the main hero 'Make An Enquiry' button)
-const heroEnquiryBtn = document.querySelector('.hero .btn');
+/* ======================= */
+/* ENQUIRY MODAL */
+/* ======================= */
+const makeEnquiryBtn = document.getElementById('makeEnquiryBtn');
 const enquiryModal = document.getElementById('enquiryModal');
 const enquiryForm = document.getElementById('enquiryForm');
 const enquiryCloseBtn = document.getElementById('enquiryCloseBtn');
 const enquiryCancelBtn = document.getElementById('enquiryCancelBtn');
 
-if (heroEnquiryBtn && enquiryModal) {
-  heroEnquiryBtn.addEventListener('click', function () {
+// Open enquiry modal
+if (makeEnquiryBtn && enquiryModal) {
+  makeEnquiryBtn.addEventListener('click', function(e) {
+    e.preventDefault();
     enquiryModal.classList.add('active');
     enquiryModal.setAttribute('aria-hidden', 'false');
   });
 
-  enquiryCloseBtn?.addEventListener('click', function () {
+  // Close modal handlers
+  enquiryCloseBtn?.addEventListener('click', function() {
     enquiryModal.classList.remove('active');
     enquiryModal.setAttribute('aria-hidden', 'true');
   });
 
-  enquiryCancelBtn?.addEventListener('click', function () {
+  enquiryCancelBtn?.addEventListener('click', function() {
     enquiryModal.classList.remove('active');
     enquiryModal.setAttribute('aria-hidden', 'true');
   });
 
-  enquiryModal.addEventListener('click', function (e) {
+  // Close on outside click
+  enquiryModal.addEventListener('click', function(e) {
     if (e.target === enquiryModal) {
       enquiryModal.classList.remove('active');
       enquiryModal.setAttribute('aria-hidden', 'true');
     }
   });
 
-  enquiryForm?.addEventListener('submit', async function (e) {
+  // Handle form submission
+  enquiryForm?.addEventListener('submit', function(e) {
     e.preventDefault();
-    const fd = new FormData(enquiryForm);
-    const payload = {
-      name: fd.get('name'),
-      email: fd.get('email'),
-      message: fd.get('message'),
-      propertyId: fd.get('propertyId') || null
+    
+    const formData = new FormData(enquiryForm);
+    const data = {
+      name: formData.get('name'),
+      email: formData.get('email'),
+      phone: formData.get('phone'),
+      message: formData.get('message'),
+      timestamp: new Date().toISOString()
     };
 
-    if (!payload.name || !payload.email || !payload.message) {
-      alert('Please fill in name, email and message.');
-      return;
-    }
+    // Store in localStorage (simulating backend)
+    let enquiries = JSON.parse(localStorage.getItem('enquiries') || '[]');
+    enquiries.push(data);
+    localStorage.setItem('enquiries', JSON.stringify(enquiries));
 
-    try {
-      const res = await fetch('/api/enquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      if (res.ok) {
-        alert('Enquiry sent — thank you!');
-        enquiryForm.reset();
-        enquiryModal.classList.remove('active');
-      } else {
-        alert(data.error || 'Failed to send enquiry');
-      }
-    } catch (err) {
-      alert('Network error: ' + err.message);
-    }
+    alert('Thank you for your enquiry! We will contact you within 24 hours.');
+    enquiryForm.reset();
+    enquiryModal.classList.remove('active');
+    enquiryModal.setAttribute('aria-hidden', 'true');
   });
 }
 
 
-/* ----------------------- */
-/* Header actions (Search / Profile / Cart)
-   - Add small search overlay and cart modal
-*/
+/* ======================= */
+/* CONTACT FORM */
+/* ======================= */
+const contactForm = document.getElementById('contactForm');
 
-const headerActionBtns = document.querySelectorAll('.header-bottom-actions-btn');
-
-// Ensure Profile button opens auth modal by default (in case auth init hasn't run yet)
-const profileBtnDefault = document.querySelector('.header-bottom-actions-btn[aria-label="Profile"]');
-function openAuthModal() {
-  const modal = document.getElementById('authModal');
-  if (!modal) return;
-  modal.classList.add('active');
-  modal.setAttribute('aria-hidden', 'false');
-  // default to login tab
-  document.getElementById('authTabLogin')?.classList.add('active');
-  document.getElementById('authTabSignup')?.classList.remove('active');
-  document.getElementById('authLoginForm')?.style && (document.getElementById('authLoginForm').style.display = 'block');
-  document.getElementById('authSignupForm')?.style && (document.getElementById('authSignupForm').style.display = 'none');
-  document.getElementById('authMsg') && (document.getElementById('authMsg').textContent = '');
-}
-
-if (profileBtnDefault) {
-  profileBtnDefault.onclick = openAuthModal;
-}
-
-function createSearchOverlay() {
-  const overlay = document.createElement('div');
-  overlay.className = 'search-overlay';
-  overlay.innerHTML = `
-    <div class="search-panel">
-      <button class="search-close" aria-label="Close">×</button>
-      <form id="searchForm">
-        <input name="q" type="search" placeholder="Search properties, locations..." autocomplete="off" />
-        <button type="submit" class="btn">Search</button>
-      </form>
-    </div>
-  `;
-
-  overlay.querySelector('.search-close').addEventListener('click', () => overlay.remove());
-  overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
-
-  overlay.querySelector('#searchForm').addEventListener('submit', function (e) {
+if (contactForm) {
+  contactForm.addEventListener('submit', function(e) {
     e.preventDefault();
-    const q = this.q.value.trim();
-    if (!q) return alert('Please enter a search term');
-    // For now, just show an alert; could call /api/properties with query later
-    alert('Search for: ' + q);
-    overlay.remove();
-  });
+    
+    const formData = new FormData(contactForm);
+    const data = {
+      name: formData.get('name'),
+      email: formData.get('email'),
+      phone: formData.get('phone'),
+      subject: formData.get('subject'),
+      message: formData.get('message'),
+      timestamp: new Date().toISOString()
+    };
 
-  document.body.appendChild(overlay);
-  const input = overlay.querySelector('input[name=q]');
-  if (input) input.focus();
-}
+    // Store in localStorage (simulating backend)
+    let contacts = JSON.parse(localStorage.getItem('contacts') || '[]');
+    contacts.push(data);
+    localStorage.setItem('contacts', JSON.stringify(contacts));
 
-function createCartModal() {
-  const overlay = document.createElement('div');
-  overlay.className = 'cart-modal';
-  overlay.innerHTML = `
-    <div class="cart-panel">
-      <button class="cart-close" aria-label="Close">×</button>
-      <h3>Your Cart</h3>
-      <div class="cart-body">Your cart is empty.</div>
-      <div style="margin-top:12px; text-align:right;"><button class="btn" id="cartContinue">Continue</button></div>
-    </div>
-  `;
-
-  overlay.querySelector('.cart-close').addEventListener('click', () => overlay.remove());
-  overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
-  overlay.querySelector('#cartContinue').addEventListener('click', () => overlay.remove());
-
-  document.body.appendChild(overlay);
-}
-
-headerActionBtns.forEach(btn => {
-  btn.addEventListener('click', (e) => {
-    const label = (btn.getAttribute('aria-label') || '').toLowerCase();
-    if (label === 'search') {
-      createSearchOverlay();
-    } else if (label === 'profile') {
-      // noop: profile behavior is handled by initAuthUI (redirect to /login or show name/logout)
-      return;
-    } else if (label === 'cart') {
-      createCartModal();
-    }
-  });
-});
-
-// CTA -> Explore Properties: scroll to #property
-const ctaExploreBtn = document.querySelector('.cta .cta-btn');
-if (ctaExploreBtn) {
-  ctaExploreBtn.addEventListener('click', function (e) {
-    e.preventDefault();
-    const target = document.getElementById('property');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      // fallback: navigate to top of property section link
-      window.location.hash = '#property';
-    }
+    alert('Thank you for contacting us! We will get back to you soon.');
+    contactForm.reset();
   });
 }
 
-/* ----------------------- */
-/* Auth UI: show logged-in user and logout */
-/* ----------------------- */
-async function fetchMe(token) {
-  try {
-    const res = await fetch('/api/me', {
-      headers: { 'Authorization': token ? `Bearer ${token}` : '' }
-    });
-    if (!res.ok) return null;
-    const data = await res.json();
-    return data.user || null;
-  } catch (e) {
-    return null;
-  }
-}
 
-async function initAuthUI() {
-  try {
-    const token = localStorage.getItem('hv_token');
-    const profileBtn = document.querySelector('.header-bottom-actions-btn[aria-label="Profile"]');
-    if (!profileBtn) return;
-
-    const user = token ? await fetchMe(token) : null;
-    if (user) {
-      // show name on profile button
-      profileBtn.innerHTML = `<ion-icon name="person-outline"></ion-icon><span>${escapeHtml(user.name)}</span>`;
-      profileBtn.classList.add('logged-in');
-
-      // add logout button next to it
-      let logoutBtn = document.querySelector('.header-logout-btn');
-      if (!logoutBtn) {
-        logoutBtn = document.createElement('button');
-        logoutBtn.className = 'header-bottom-actions-btn header-logout-btn';
-        logoutBtn.textContent = 'Logout';
-        logoutBtn.addEventListener('click', () => {
-          localStorage.removeItem('hv_token');
-          // optional: inform server by clearing token stored on user (not implemented)
-          window.location.reload();
-        });
-        profileBtn.parentNode.insertBefore(logoutBtn, profileBtn.nextSibling);
-      }
-    } else {
-      // ensure clicking profile opens the auth modal
-      profileBtn.onclick = openAuthModal;
-    }
-  } catch (err) {
-    console.error('auth ui init error', err);
-  }
-}
-
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, function (m) { return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[m]; });
-}
-
-document.addEventListener('DOMContentLoaded', initAuthUI);
-
-// --- Auth modal wiring ---
+/* ======================= */
+/* AUTH MODAL (LOGIN/SIGNUP) */
+/* ======================= */
+const profileBtn = document.getElementById('profileBtn');
 const authModal = document.getElementById('authModal');
 const authCloseBtn = document.getElementById('authCloseBtn');
 const authTabLogin = document.getElementById('authTabLogin');
@@ -290,72 +146,157 @@ const authLoginForm = document.getElementById('authLoginForm');
 const authSignupForm = document.getElementById('authSignupForm');
 const authMsg = document.getElementById('authMsg');
 
-function closeAuthModal() {
-  if (!authModal) return;
-  authModal.classList.remove('active');
-  authModal.setAttribute('aria-hidden', 'true');
-}
-
-authCloseBtn?.addEventListener('click', closeAuthModal);
-authModal?.addEventListener('click', (e) => { if (e.target === authModal) closeAuthModal(); });
-
-authTabLogin?.addEventListener('click', function () {
-  authTabLogin.classList.add('active');
-  authTabSignup.classList.remove('active');
-  authLoginForm.style.display = 'block';
-  authSignupForm.style.display = 'none';
-  authMsg.textContent = '';
-});
-
-authTabSignup?.addEventListener('click', function () {
-  authTabSignup.classList.add('active');
-  authTabLogin.classList.remove('active');
-  authSignupForm.style.display = 'block';
-  authLoginForm.style.display = 'none';
-  authMsg.textContent = '';
-});
-
-// submit handlers
-authLoginForm?.addEventListener('submit', async function (e) {
-  e.preventDefault();
-  authMsg.textContent = '';
-  const fd = new FormData(authLoginForm);
-  const payload = { email: fd.get('email'), password: fd.get('password') };
-  try {
-    const res = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-    const data = await res.json();
-    if (res.ok) {
-      if (data.token) localStorage.setItem('hv_token', data.token);
-      closeAuthModal();
-      // re-init auth UI
-      initAuthUI();
+// Open auth modal
+if (profileBtn && authModal) {
+  profileBtn.addEventListener('click', function(e) {
+    e.preventDefault();
+    
+    // Check if user is already logged in
+    const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+    
+    if (currentUser) {
+      // Show user menu or profile
+      alert(`Welcome back, ${currentUser.name}!\n\nLogged in as: ${currentUser.email}\n\nClick OK to logout.`);
+      
+      // Logout
+      localStorage.removeItem('currentUser');
+      profileBtn.innerHTML = '<ion-icon name="person-outline"></ion-icon><span>Profile</span>';
+      location.reload();
     } else {
-      authMsg.textContent = data.error || 'Login failed';
+      // Open login modal
+      authModal.classList.add('active');
+      authModal.setAttribute('aria-hidden', 'false');
+      authTabLogin.click(); // Default to login tab
     }
-  } catch (err) {
-    authMsg.textContent = 'Network error: ' + err.message;
-  }
-});
+  });
 
-authSignupForm?.addEventListener('submit', async function (e) {
-  e.preventDefault();
-  authMsg.textContent = '';
-  const fd = new FormData(authSignupForm);
-  const payload = { name: fd.get('name'), email: fd.get('email'), password: fd.get('password') };
-  try {
-    const res = await fetch('/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-    const data = await res.json();
-    if (res.ok) {
+  // Close modal
+  authCloseBtn?.addEventListener('click', function() {
+    authModal.classList.remove('active');
+    authModal.setAttribute('aria-hidden', 'true');
+    authMsg.textContent = '';
+  });
+
+  // Close on outside click
+  authModal?.addEventListener('click', function(e) {
+    if (e.target === authModal) {
+      authModal.classList.remove('active');
+      authModal.setAttribute('aria-hidden', 'true');
+      authMsg.textContent = '';
+    }
+  });
+
+  // Tab switching
+  authTabLogin?.addEventListener('click', function() {
+    authTabLogin.classList.add('active');
+    authTabSignup.classList.remove('active');
+    authLoginForm.style.display = 'block';
+    authSignupForm.style.display = 'none';
+    authMsg.textContent = '';
+  });
+
+  authTabSignup?.addEventListener('click', function() {
+    authTabSignup.classList.add('active');
+    authTabLogin.classList.remove('active');
+    authSignupForm.style.display = 'block';
+    authLoginForm.style.display = 'none';
+    authMsg.textContent = '';
+  });
+
+  // Login form submission
+  authLoginForm?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    authMsg.textContent = '';
+
+    const formData = new FormData(authLoginForm);
+    const email = formData.get('email');
+    const password = formData.get('password');
+
+    // Get stored users
+    const users = JSON.parse(localStorage.getItem('users') || '[]');
+    const user = users.find(u => u.email === email && u.password === password);
+
+    if (user) {
+      // Login successful
+      localStorage.setItem('currentUser', JSON.stringify({
+        name: user.name,
+        email: user.email
+      }));
+
       authMsg.style.color = 'green';
-      authMsg.textContent = 'Account created. You can now log in.';
-      // switch to login tab
-      authTabLogin.click();
+      authMsg.textContent = 'Login successful!';
+      
+      setTimeout(() => {
+        authModal.classList.remove('active');
+        authModal.setAttribute('aria-hidden', 'true');
+        profileBtn.innerHTML = `<ion-icon name="person-outline"></ion-icon><span>${user.name}</span>`;
+        location.reload();
+      }, 1000);
     } else {
       authMsg.style.color = '#b00';
-      authMsg.textContent = data.error || 'Sign up failed';
+      authMsg.textContent = 'Invalid email or password';
     }
-  } catch (err) {
-    authMsg.style.color = '#b00';
-    authMsg.textContent = 'Network error: ' + err.message;
+  });
+
+  // Signup form submission
+  authSignupForm?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    authMsg.textContent = '';
+
+    const formData = new FormData(authSignupForm);
+    const name = formData.get('name');
+    const email = formData.get('email');
+    const password = formData.get('password');
+
+    // Get stored users
+    let users = JSON.parse(localStorage.getItem('users') || '[]');
+    
+    // Check if email already exists
+    if (users.find(u => u.email === email)) {
+      authMsg.style.color = '#b00';
+      authMsg.textContent = 'Email already registered';
+      return;
+    }
+
+    // Add new user
+    users.push({ name, email, password });
+    localStorage.setItem('users', JSON.stringify(users));
+
+    authMsg.style.color = 'green';
+    authMsg.textContent = 'Account created successfully! Please login.';
+    
+    setTimeout(() => {
+      authTabLogin.click();
+      authSignupForm.reset();
+    }, 1500);
+  });
+}
+
+
+/* ======================= */
+/* CHECK LOGIN STATUS ON PAGE LOAD */
+/* ======================= */
+window.addEventListener('DOMContentLoaded', function() {
+  const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+  
+  if (currentUser && profileBtn) {
+    profileBtn.innerHTML = `<ion-icon name="person-outline"></ion-icon><span>${currentUser.name}</span>`;
   }
 });
+
+
+/* ======================= */
+/* SEARCH FUNCTIONALITY */
+/* ======================= */
+const searchBtn = document.getElementById('searchBtn');
+
+if (searchBtn) {
+  searchBtn.addEventListener('click', function() {
+    const searchTerm = prompt('Enter property location, type, or price range:');
+    
+    if (searchTerm) {
+      alert(`Searching for: "${searchTerm}"\n\nThis feature will show filtered results.`);
+      // In production, this would filter and display properties
+    }
+  });
+}

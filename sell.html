@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sell Your Home - Homeverse</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .sell-form-section { padding: 120px 0 80px; background: var(--cultured-2); }
+    .sell-form { max-width: 700px; margin: 0 auto; background: var(--white); padding: 40px; border-radius: 8px; box-shadow: var(--shadow-2); }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--dark-jungle-green); }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-family: var(--ff-nunito-sans); }
+    .form-group textarea { min-height: 120px; resize: vertical; }
+  </style>
+</head>
+<body>
+  <header class="header" data-header>
+    <div class="overlay" data-overlay></div>
+    <div class="header-bottom">
+      <div class="container">
+        <a href="index.html" class="logo">
+          <img src="./assets/images/logo.png" alt="Homeverse logo">
+        </a>
+        <nav class="navbar" data-navbar>
+          <div class="navbar-top">
+            <a href="index.html" class="logo">
+              <img src="./assets/images/logo.png" alt="Homeverse logo">
+            </a>
+            <button class="nav-close-btn" data-nav-close-btn aria-label="Close Menu">
+              <ion-icon name="close-outline"></ion-icon>
+            </button>
+          </div>
+          <div class="navbar-bottom">
+            <ul class="navbar-list">
+              <li><a href="index.html#home" class="navbar-link" data-nav-link>Home</a></li>
+              <li><a href="index.html#about" class="navbar-link" data-nav-link>About</a></li>
+              <li><a href="index.html#service" class="navbar-link" data-nav-link>Service</a></li>
+              <li><a href="index.html#property" class="navbar-link" data-nav-link>Property</a></li>
+              <li><a href="index.html#blog" class="navbar-link" data-nav-link>Blog</a></li>
+              <li><a href="index.html#contact" class="navbar-link" data-nav-link>Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+        <div class="header-bottom-actions">
+          <button class="header-bottom-actions-btn" aria-label="Search">
+            <ion-icon name="search-outline"></ion-icon>
+            <span>Search</span>
+          </button>
+          <button class="header-bottom-actions-btn" data-nav-open-btn aria-label="Open Menu">
+            <ion-icon name="menu-outline"></ion-icon>
+            <span>Menu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="sell-form-section">
+      <div class="container">
+        <p class="section-subtitle" style="text-align: center;">Sell Your Property</p>
+        <h2 class="h2 section-title">List Your Home With Us</h2>
+        
+        <form class="sell-form" id="sellForm">
+          <div class="form-group">
+            <label for="propertyTitle">Property Title *</label>
+            <input type="text" id="propertyTitle" name="propertyTitle" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="propertyType">Property Type *</label>
+            <select id="propertyType" name="propertyType" required>
+              <option value="">Select Type</option>
+              <option value="house">House</option>
+              <option value="apartment">Apartment</option>
+              <option value="villa">Villa</option>
+              <option value="condo">Condo</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="price">Asking Price ($) *</label>
+            <input type="number" id="price" name="price" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="location">Location *</label>
+            <input type="text" id="location" name="location" placeholder="City, State" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="bedrooms">Bedrooms *</label>
+            <input type="number" id="bedrooms" name="bedrooms" min="1" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="bathrooms">Bathrooms *</label>
+            <input type="number" id="bathrooms" name="bathrooms" min="1" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="sqft">Square Feet *</label>
+            <input type="number" id="sqft" name="sqft" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="description">Property Description *</label>
+            <textarea id="description" name="description" required></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="ownerName">Your Name *</label>
+            <input type="text" id="ownerName" name="ownerName" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="ownerEmail">Your Email *</label>
+            <input type="email" id="ownerEmail" name="ownerEmail" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="ownerPhone">Your Phone *</label>
+            <input type="tel" id="ownerPhone" name="ownerPhone" required>
+          </div>
+          
+          <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Submit Listing</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script src="./assets/js/script.js"></script>
+  <script>
+    document.getElementById('sellForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Thank you! Your property listing has been submitted. Our team will contact you within 24 hours.');
+      this.reset();
+    });
+  </script>
+</body>
+</html>

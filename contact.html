@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Homeverse</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .contact-page {
+      padding: 120px 0 80px;
+      background: var(--cultured-2);
+    }
+
+    .contact-hero {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .contact-hero h1 {
+      color: var(--dark-jungle-green);
+      margin-bottom: 15px;
+    }
+
+    .contact-hero p {
+      color: var(--cadet);
+      font-size: 1.1rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .contact-info-card {
+      background: var(--white);
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-2);
+    }
+
+    .agent-profile {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-bottom: 30px;
+      border-bottom: 2px solid var(--cultured-2);
+    }
+
+    .agent-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      border: 4px solid var(--orange-soda);
+      overflow: hidden;
+    }
+
+    .agent-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .agent-name {
+      font-size: 1.5rem;
+      color: var(--dark-jungle-green);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .agent-title {
+      color: var(--orange-soda);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 20px;
+      background: var(--cultured-2);
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+
+    .contact-item:hover {
+      background: var(--misty-rose);
+      transform: translateX(5px);
+    }
+
+    .contact-item ion-icon {
+      font-size: 28px;
+      color: var(--orange-soda);
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    .contact-item-content h3 {
+      font-size: 1rem;
+      color: var(--dark-jungle-green);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .contact-item-content p,
+    .contact-item-content a {
+      color: var(--cadet);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .contact-item-content a {
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .contact-item-content a:hover {
+      color: var(--orange-soda);
+    }
+
+    .contact-form-card {
+      background: var(--white);
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-2);
+    }
+
+    .contact-form-card h2 {
+      color: var(--dark-jungle-green);
+      margin-bottom: 10px;
+    }
+
+    .contact-form-card > p {
+      color: var(--cadet);
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      color: var(--dark-jungle-green);
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-family: var(--ff-nunito-sans);
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--orange-soda);
+      box-shadow: 0 0 0 3px hsla(9, 100%, 62%, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .map-section {
+      background: var(--white);
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-2);
+      text-align: center;
+    }
+
+    .map-section h2 {
+      color: var(--dark-jungle-green);
+      margin-bottom: 20px;
+    }
+
+    .map-placeholder {
+      width: 100%;
+      height: 400px;
+      background: var(--cultured-2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cadet);
+      font-size: 1.1rem;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 30px;
+      padding-top: 30px;
+      border-top: 2px solid var(--cultured-2);
+    }
+
+    .social-link {
+      width: 45px;
+      height: 45px;
+      background: var(--cultured-2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--dark-jungle-green);
+      font-size: 20px;
+      transition: var(--transition);
+    }
+
+    .social-link:hover {
+      background: var(--orange-soda);
+      color: var(--white);
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-page {
+        padding: 100px 0 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header" data-header>
+    <div class="overlay" data-overlay></div>
+    <div class="header-bottom">
+      <div class="container">
+        <a href="index.html" class="logo">
+          <img src="./assets/images/logo.png" alt="Homeverse logo">
+        </a>
+        <nav class="navbar" data-navbar>
+          <div class="navbar-top">
+            <a href="index.html" class="logo">
+              <img src="./assets/images/logo.png" alt="Homeverse logo">
+            </a>
+            <button class="nav-close-btn" data-nav-close-btn aria-label="Close Menu">
+              <ion-icon name="close-outline"></ion-icon>
+            </button>
+          </div>
+          <div class="navbar-bottom">
+            <ul class="navbar-list">
+              <li><a href="index.html#home" class="navbar-link" data-nav-link>Home</a></li>
+              <li><a href="index.html#about" class="navbar-link" data-nav-link>About</a></li>
+              <li><a href="index.html#service" class="navbar-link" data-nav-link>Service</a></li>
+              <li><a href="index.html#property" class="navbar-link" data-nav-link>Property</a></li>
+              <li><a href="index.html#blog" class="navbar-link" data-nav-link>Blog</a></li>
+              <li><a href="contact.html" class="navbar-link" data-nav-link>Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+        <div class="header-bottom-actions">
+          <button class="header-bottom-actions-btn" aria-label="Search" id="searchBtn">
+            <ion-icon name="search-outline"></ion-icon>
+            <span>Search</span>
+          </button>
+          <button class="header-bottom-actions-btn" aria-label="Profile" id="profileBtn">
+            <ion-icon name="person-outline"></ion-icon>
+            <span>Profile</span>
+          </button>
+          <button class="header-bottom-actions-btn" data-nav-open-btn aria-label="Open Menu">
+            <ion-icon name="menu-outline"></ion-icon>
+            <span>Menu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="contact-page">
+      <div class="container">
+        
+        <div class="contact-hero">
+          <h1 class="h1">Get In Touch With Us</h1>
+          <p>We're here to help you find your dream home. Reach out to us anytime!</p>
+        </div>
+
+        <div class="contact-grid">
+          
+          <!-- Contact Information -->
+          <div class="contact-info-card">
+            
+            <!-- Agent Profile -->
+            <div class="agent-profile">
+              <div class="agent-avatar">
+                <img src="./assets/images/author.jpg" alt="Darshan Mullur">
+              </div>
+              <h2 class="agent-name">Darshan Mullur</h2>
+              <p class="agent-title">Senior Real Estate Consultant</p>
+            </div>
+
+            <!-- Contact Details -->
+            <div class="contact-details">
+              
+              <div class="contact-item">
+                <ion-icon name="call"></ion-icon>
+                <div class="contact-item-content">
+                  <h3>Phone Number</h3>
+                  <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+                  <p><a href="tel:+918012345678">+91 80123 45678</a></p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <ion-icon name="mail"></ion-icon>
+                <div class="contact-item-content">
+                  <h3>Email Address</h3>
+                  <p><a href="mailto:darshan.mullur@homeverse.com">darshan.mullur@homeverse.com</a></p>
+                  <p><a href="mailto:info@homeverse.com">info@homeverse.com</a></p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <ion-icon name="location"></ion-icon>
+                <div class="contact-item-content">
+                  <h3>Office Address</h3>
+                  <p>Homeverse Real Estate Solutions<br>
+                  #45, MG Road, Brigade Gateway<br>
+                  Bangalore, Karnataka 560001<br>
+                  India</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <ion-icon name="time"></ion-icon>
+                <div class="contact-item-content">
+                  <h3>Business Hours</h3>
+                  <p>Monday - Friday: 9:00 AM - 7:00 PM<br>
+                  Saturday: 10:00 AM - 5:00 PM<br>
+                  Sunday: Closed</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <ion-icon name="globe"></ion-icon>
+                <div class="contact-item-content">
+                  <h3>Website</h3>
+                  <p><a href="https://homeverse.com" target="_blank">www.homeverse.com</a></p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Social Links -->
+            <div class="social-links">
+              <a href="#" class="social-link" aria-label="Facebook">
+                <ion-icon name="logo-facebook"></ion-icon>
+              </a>
+              <a href="#" class="social-link" aria-label="Instagram">
+                <ion-icon name="logo-instagram"></ion-icon>
+              </a>
+              <a href="#" class="social-link" aria-label="Twitter">
+                <ion-icon name="logo-twitter"></ion-icon>
+              </a>
+              <a href="#" class="social-link" aria-label="LinkedIn">
+                <ion-icon name="logo-linkedin"></ion-icon>
+              </a>
+              <a href="#" class="social-link" aria-label="WhatsApp">
+                <ion-icon name="logo-whatsapp"></ion-icon>
+              </a>
+            </div>
+
+          </div>
+
+          <!-- Contact Form -->
+          <div class="contact-form-card">
+            <h2 class="h2">Send Us a Message</h2>
+            <p>Fill out the form below and we'll get back to you within 24 hours</p>
+
+            <form id="mainContactForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Your Name *</label>
+                  <input type="text" name="name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                  <label>Your Email *</label>
+                  <input type="email" name="email" placeholder="john@example.com" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Phone Number *</label>
+                  <input type="tel" name="phone" placeholder="+91 98765 43210" required>
+                </div>
+                <div class="form-group">
+                  <label>Subject *</label>
+                  <select name="subject" required>
+                    <option value="">Select Subject</option>
+                    <option value="buy">Buying a Property</option>
+                    <option value="rent">Renting a Property</option>
+                    <option value="sell">Selling a Property</option>
+                    <option value="consultation">Free Consultation</option>
+                    <option value="other">Other Inquiry</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Your Message *</label>
+                <textarea name="message" placeholder="Tell us about your requirements..." required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Preferred Contact Method</label>
+                <select name="contactMethod">
+                  <option value="email">Email</option>
+                  <option value="phone">Phone Call</option>
+                  <option value="whatsapp">WhatsApp</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">
+                <span>Send Message</span>
+                <ion-icon name="send"></ion-icon>
+              </button>
+            </form>
+          </div>
+
+        </div>
+
+        <!-- Map Section -->
+        <div class="map-section">
+          <h2 class="h2">Find Us Here</h2>
+          <div class="map-placeholder">
+            <ion-icon name="location" style="font-size: 48px; margin-right: 15px;"></ion-icon>
+            <div>
+              <p><strong>Homeverse Real Estate Solutions</strong></p>
+              <p>#45, MG Road, Brigade Gateway, Bangalore, Karnataka 560001</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img src="./assets/images/logo.png" alt="Homeverse logo">
+          </a>
+          <p class="footer-text">
+            We help you find the perfect home with personalized listings and trusted local agents.
+          </p>
+        </div>
+
+        <div class="footer-link-box">
+          <ul class="footer-list">
+            <li><p class="footer-list-title">Quick Links</p></li>
+            <li><a href="index.html#home" class="footer-link">Home</a></li>
+            <li><a href="index.html#about" class="footer-link">About</a></li>
+            <li><a href="index.html#service" class="footer-link">Services</a></li>
+            <li><a href="index.html#property" class="footer-link">Properties</a></li>
+          </ul>
+
+          <ul class="footer-list">
+            <li><p class="footer-list-title">Services</p></li>
+            <li><a href="buy.html" class="footer-link">Buy Home</a></li>
+            <li><a href="rent.html" class="footer-link">Rent Home</a></li>
+            <li><a href="sell.html" class="footer-link">Sell Home</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">
+          &copy; 2025 Homeverse. All Rights Reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script src="./assets/js/script.js"></script>
+  <script>
+    // Contact form submission
+    document.getElementById('mainContactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const formData = new FormData(this);
+      const data = {
+        name: formData.get('name'),
+        email: formData.get('email'),
+        phone: formData.get('phone'),
+        subject: formData.get('subject'),
+        message: formData.get('message'),
+        contactMethod: formData.get('contactMethod'),
+        timestamp: new Date().toISOString(),
+        agent: 'Darshan Mullur'
+      };
+
+      // Store in localStorage
+      let contacts = JSON.parse(localStorage.getItem('contacts') || '[]');
+      contacts.push(data);
+      localStorage.setItem('contacts', JSON.stringify(contacts));
+
+      alert('✅ Thank you for contacting us!\n\nDarshan Mullur will reach out to you within 24 hours.\n\nPreferred Contact: ' + data.contactMethod);
+      this.reset();
+    });
+  </script>
+</body>
+</html>
