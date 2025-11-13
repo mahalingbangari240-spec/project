@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,15 +10,166 @@
 
   <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./styles/agent.css">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
     rel="stylesheet">
+  
+  <style>
+    /* Agent Login Button Styles */
+    .agent-login-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white !important;
+      padding: 10px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      margin: 0 5px;
+    }
+
+    .agent-login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .agent-login-btn ion-icon {
+      font-size: 20px;
+    }
+
+    /* Agent Dashboard Quick Access */
+    .agent-dashboard-access {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      background: white;
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      display: none;
+      align-items: center;
+      gap: 15px;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .agent-dashboard-access.show {
+      display: flex;
+    }
+
+    .agent-dashboard-access .agent-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .agent-dashboard-access .agent-name {
+      font-weight: 600;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .agent-dashboard-access .agent-email {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .agent-dashboard-access .btn-dashboard {
+      background: #667eea;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .agent-dashboard-access .btn-dashboard:hover {
+      background: #5568d3;
+    }
+
+    .agent-dashboard-access .btn-logout {
+      background: #e74c3c;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .agent-dashboard-access .btn-logout:hover {
+      background: #c0392b;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+      .agent-login-btn {
+        width: 100%;
+        justify-content: center;
+        margin: 10px 0;
+      }
+
+      .agent-dashboard-access {
+        flex-direction: column;
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        width: auto;
+      }
+
+      .agent-dashboard-access .agent-info {
+        text-align: center;
+      }
+    }
+
+    /* Hide agent login on mobile navbar */
+    .mobile-agent-login {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (min-width: 769px) {
+      .mobile-agent-login {
+        display: none !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
+
+  <!-- Agent Dashboard Quick Access (shown when logged in) -->
+  <div class="agent-dashboard-access" id="agentDashboardAccess">
+    <div class="agent-info">
+      <span class="agent-name" id="loggedAgentName">Agent Name</span>
+      <span class="agent-email" id="loggedAgentEmail">agent@example.com</span>
+    </div>
+    <a href="agent-dashboard.html" class="btn-dashboard">Dashboard</a>
+    <button class="btn-logout" id="quickLogoutBtn">Logout</button>
+  </div>
 
   <header class="header" data-header>
 
@@ -71,6 +223,14 @@
                 <a href="#contact" class="navbar-link" data-nav-link>Contact</a>
               </li>
 
+              <!-- Agent Login in Mobile Menu -->
+              <li class="mobile-agent-login">
+                <a href="agent-login.html" class="navbar-link" id="mobileAgentLogin" style="display: flex; align-items: center; gap: 8px;">
+                  <ion-icon name="shield-checkmark-outline"></ion-icon>
+                  <span>Agent Login</span>
+                </a>
+              </li>
+
             </ul>
           </div>
 
@@ -87,6 +247,12 @@
             <ion-icon name="person-outline"></ion-icon>
             <span>Profile</span>
           </button>
+
+          <!-- NEW: Agent Login Button -->
+          <a href="agent-login.html" class="agent-login-btn" id="agentLoginBtn" aria-label="Agent Login">
+            <ion-icon name="shield-checkmark-outline"></ion-icon>
+            <span>Agent</span>
+          </a>
 
           <button class="header-bottom-actions-btn" data-nav-open-btn aria-label="Open Menu">
             <ion-icon name="menu-outline"></ion-icon>
@@ -217,7 +383,7 @@
 
                 <p class="card-text">
                   over 1 million+ homes for sale available on the website, we can match you with a house you will want
-                  to call home.
+                   to call home.
                 </p>
 
                 <a href="buy.html" class="card-link">
@@ -241,7 +407,7 @@
 
                 <p class="card-text">
                   over 1 million+ homes for sale available on the website, we can match you with a house you will want
-                  to call home.
+                   to call home.
                 </p>
 
                 <a href="rent.html" class="card-link">
@@ -265,7 +431,7 @@
 
                 <p class="card-text">
                   over 1 million+ homes for sale available on the website, we can match you with a house you will want
-                  to call home.
+                   to call home.
                 </p>
 
                 <a href="sell.html" class="card-link">
@@ -739,11 +905,65 @@
     </div>
   </div>
 
+  <!-- Ionicon Scripts -->
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+  <!-- Custom Scripts -->
   <script src="./assets/js/script.js"></script>
   <script src="./assets/js/properties.js"></script>
+
+  <!-- Agent Login Logic -->
+  <script src="agent-auth.js"></script>
+  <script>
+    // Check if agent is logged in and update UI accordingly
+    document.addEventListener('DOMContentLoaded', function() {
+      const auth = new AgentAuth();
+      const session = auth.getSession();
+      const isLoggedIn = auth.isAuthenticated();
+
+      const agentLoginBtn = document.getElementById('agentLoginBtn');
+      const mobileAgentLogin = document.getElementById('mobileAgentLogin');
+      const agentDashboardAccess = document.getElementById('agentDashboardAccess');
+      const quickLogoutBtn = document.getElementById('quickLogoutBtn');
+
+      if (isLoggedIn && session) {
+        // Agent is logged in - show dashboard access and hide login button
+        if (agentLoginBtn) agentLoginBtn.style.display = 'none';
+        if (mobileAgentLogin) mobileAgentLogin.style.display = 'none';
+        
+        // Show quick access panel
+        if (agentDashboardAccess) {
+          agentDashboardAccess.classList.add('show');
+          document.getElementById('loggedAgentName').textContent = session.name;
+          document.getElementById('loggedAgentEmail').textContent = session.email;
+        }
+
+        // Quick logout functionality
+        if (quickLogoutBtn) {
+          quickLogoutBtn.addEventListener('click', function() {
+            if (confirm('Are you sure you want to logout?')) {
+              auth.logout();
+              window.location.reload();
+            }
+          });
+        }
+      } else {
+        // Agent is not logged in - show login button
+        if (agentLoginBtn) agentLoginBtn.style.display = 'flex';
+        if (mobileAgentLogin) mobileAgentLogin.style.display = 'flex';
+        if (agentDashboardAccess) agentDashboardAccess.classList.remove('show');
+      }
+
+      console.log('Agent Login System Initialized');
+      console.log('Demo Credentials: agent@example.com / password123');
+    });
+  </script>
+  <!-- Enquiry Management System -->
+<script src="enquiry-manager.js"></script>
+<script src="homepage-enquiry-integration.js"></script>
 
 </body>
 
 </html>
+

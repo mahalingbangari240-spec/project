@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Dashboard - Homeverse</title>
+    <link rel="stylesheet" href="styles/agent.css">
+    <style>
+        /* Additional styles for enquiry system */
+        .enquiry-type-badge {
+            padding: 5px 12px;
+            background: #f39c12;
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 0 5px;
+        }
+
+        .enquiry-add-notes {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        .notes-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            margin-bottom: 10px;
+            resize: vertical;
+        }
+
+        .notes-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .enquiry-notes {
+            margin-top: 15px;
+            padding: 15px;
+            background: #fff3cd;
+            border-radius: 5px;
+            border-left: 4px solid #f39c12;
+        }
+
+        .enquiry-notes strong {
+            color: #856404;
+        }
+
+        .status-contacted {
+            background: #3498db;
+            color: white;
+        }
+
+        .status-in-progress {
+            background: #f39c12;
+            color: white;
+        }
+
+        .status-closed {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #c0392b;
+        }
+
+        .search-export-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .search-box ion-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            color: #95a5a6;
+        }
+
+        .btn-export {
+            padding: 12px 24px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-export:hover {
+            background: #229954;
+            transform: translateY(-2px);
+        }
+
+        .no-enquiries {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .no-enquiries ion-icon {
+            font-size: 64px;
+            color: #95a5a6;
+            margin-bottom: 20px;
+        }
+
+        .no-enquiries h3 {
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+
+        .no-enquiries p {
+            color: #95a5a6;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .search-export-bar {
+                flex-direction: column;
+            }
+
+            .btn-export {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="dashboard-nav">
+        <h2>Agent Dashboard</h2>
+        <div class="nav-right">
+            <span id="agentName">Agent</span>
+            <button id="logoutBtn" class="btn-secondary">Logout</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>All User Enquiries</h1>
+            
+            <!-- Search and Export Bar -->
+            <div class="search-export-bar">
+                <div class="search-box">
+                    <input type="text" id="searchEnquiries" placeholder="Search by name, email, phone, or message...">
+                    <ion-icon name="search-outline"></ion-icon>
+                </div>
+                <button id="exportEnquiries" class="btn-export">
+                    <ion-icon name="download-outline"></ion-icon>
+                    <span>Export CSV</span>
+                </button>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters">
+                <select id="filterStatus">
+                    <option value="all">All Status</option>
+                    <option value="new">New</option>
+                    <option value="contacted">Contacted</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="closed">Closed</option>
+                </select>
+                <select id="filterFormType">
+                    <option value="all">All Types</option>
+                    <option value="general">General Enquiry</option>
+                    <option value="contact">Contact Form</option>
+                    <option value="makeEnquiry">Make Enquiry</option>
+                    <option value="contactAgent">Contact Agent</option>
+                </select>
+                <input type="date" id="filterDate" placeholder="Filter by date">
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3 id="totalEnquiries">0</h3>
+                <p>Total Enquiries</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="newEnquiries">0</h3>
+                <p>New</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="contactedEnquiries">0</h3>
+                <p>Contacted</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="todayEnquiries">0</h3>
+                <p>Today</p>
+            </div>
+        </div>
+
+        <!-- Enquiries List -->
+        <div class="inquiries-list" id="enquiriesList">
+            <!-- Enquiries will be dynamically loaded here -->
+            <div class="no-enquiries">
+                <ion-icon name="mail-outline"></ion-icon>
+                <h3>Loading Enquiries...</h3>
+                <p>Please wait while we fetch your enquiries.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    
+    <!-- Load scripts in correct order -->
+    <script src="agent-auth.js"></script>
+    <script src="enquiry-manager.js"></script>
+    <script src="agent-dashboard.js"></script>
+</body>
+</html>

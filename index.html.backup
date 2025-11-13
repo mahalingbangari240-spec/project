@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homeverse - Find your dream house</title>
+
+  <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <header class="header" data-header>
+
+      <div class="overlay" data-overlay></div>
+
+      <div class="header-bottom">
+      <div class="container">
+
+        <a href="index.html" class="logo">
+          <img src="./assets/images/logo.png" alt="Homeverse logo">
+        </a>
+
+        <nav class="navbar" data-navbar>
+
+          <div class="navbar-top">
+
+            <a href="index.html" class="logo">
+              <img src="./assets/images/logo.png" alt="Homeverse logo">
+            </a>
+
+            <button class="nav-close-btn" data-nav-close-btn aria-label="Close Menu">
+              <ion-icon name="close-outline"></ion-icon>
+            </button>
+
+          </div>
+
+          <div class="navbar-bottom">
+            <ul class="navbar-list">
+
+              <li>
+                <a href="#home" class="navbar-link" data-nav-link>Home</a>
+              </li>
+
+              <li>
+                <a href="#about" class="navbar-link" data-nav-link>About</a>
+              </li>
+
+              <li>
+                <a href="#service" class="navbar-link" data-nav-link>Service</a>
+              </li>
+
+              <li>
+                <a href="#property" class="navbar-link" data-nav-link>Property</a>
+              </li>
+
+              <li>
+                <a href="#blog" class="navbar-link" data-nav-link>Blog</a>
+              </li>
+
+              <li>
+                <a href="#contact" class="navbar-link" data-nav-link>Contact</a>
+              </li>
+
+            </ul>
+          </div>
+
+        </nav>
+
+        <div class="header-bottom-actions">
+
+          <button class="header-bottom-actions-btn" aria-label="Search" id="searchBtn">
+            <ion-icon name="search-outline"></ion-icon>
+            <span>Search</span>
+          </button>
+
+          <button class="header-bottom-actions-btn" aria-label="Profile" id="profileBtn">
+            <ion-icon name="person-outline"></ion-icon>
+            <span>Profile</span>
+          </button>
+
+          <button class="header-bottom-actions-btn" data-nav-open-btn aria-label="Open Menu">
+            <ion-icon name="menu-outline"></ion-icon>
+            <span>Menu</span>
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+
+  </header>
+
+  <main>
+    <article>
+
+      <!-- HERO -->
+      <section class="hero" id="home">
+        <div class="container">
+
+          <div class="hero-content">
+
+            <p class="hero-subtitle">
+              <ion-icon name="home"></ion-icon>
+              <span>Real Estate Agency</span>
+            </p>
+
+            <h2 class="h1 hero-title">Find Your Dream House By Us</h2>
+
+            <p class="hero-text">
+              We help you find the perfect home with personalized listings, neighborhood insights, and trusted local agents.
+            </p>
+
+            <button class="btn" id="makeEnquiryBtn">Make An Enquiry</button>
+
+          </div>
+
+          <figure class="hero-banner">
+            <img src="./assets/images/hero-banner.png" alt="Modern house model" class="w-100">
+          </figure>
+
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="about" id="about">
+        <div class="container">
+
+          <figure class="about-banner">
+            <img src="./assets/images/about-banner-1.png" alt="House interior">
+            <img src="./assets/images/about-banner-2.jpg" alt="House interior" class="abs-img">
+          </figure>
+
+          <div class="about-content">
+
+            <p class="section-subtitle">About Us</p>
+
+            <h2 class="h2 section-title">The Leading Real Estate Rental Marketplace.</h2>
+
+            <p class="about-text">
+              Over 39,000 people work for us in more than 70 countries all over the This breadth of global coverage,
+              combined with specialist services
+            </p>
+
+            <ul class="about-list">
+
+              <li class="about-item">
+                <div class="about-item-icon">
+                  <ion-icon name="home-outline"></ion-icon>
+                </div>
+                <p class="about-item-text">Smart Home Design</p>
+              </li>
+
+              <li class="about-item">
+                <div class="about-item-icon">
+                  <ion-icon name="leaf-outline"></ion-icon>
+                </div>
+                <p class="about-item-text">Beautiful Scene Around</p>
+              </li>
+
+              <li class="about-item">
+                <div class="about-item-icon">
+                  <ion-icon name="wine-outline"></ion-icon>
+                </div>
+                <p class="about-item-text">Exceptional Lifestyle</p>
+              </li>
+
+              <li class="about-item">
+                <div class="about-item-icon">
+                  <ion-icon name="shield-checkmark-outline"></ion-icon>
+                </div>
+                <p class="about-item-text">Complete 24/7 Security</p>
+              </li>
+
+            </ul>
+
+            <p class="callout">
+              "We take pride in delivering outstanding service and personalized support to every client."
+            </p>
+
+            <a href="#service" class="btn">Our Services</a>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SERVICE -->
+      <section class="service" id="service">
+        <div class="container">
+
+          <p class="section-subtitle">Our Services</p>
+
+          <h2 class="h2 section-title">Our Main Focus</h2>
+
+          <ul class="service-list">
+
+            <li>
+              <div class="service-card">
+
+                <div class="card-icon">
+                  <img src="./assets/images/service-1.png" alt="Service icon">
+                </div>
+
+                <h3 class="h3 card-title">
+                  <a href="buy.html">Buy a home</a>
+                </h3>
+
+                <p class="card-text">
+                  over 1 million+ homes for sale available on the website, we can match you with a house you will want
+                  to call home.
+                </p>
+
+                <a href="buy.html" class="card-link">
+                  <span>Find A Home</span>
+                  <ion-icon name="arrow-forward-outline"></ion-icon>
+                </a>
+
+              </div>
+            </li>
+
+            <li>
+              <div class="service-card">
+
+                <div class="card-icon">
+                  <img src="./assets/images/service-2.png" alt="Service icon">
+                </div>
+
+                <h3 class="h3 card-title">
+                  <a href="rent.html">Rent a home</a>
+                </h3>
+
+                <p class="card-text">
+                  over 1 million+ homes for sale available on the website, we can match you with a house you will want
+                  to call home.
+                </p>
+
+                <a href="rent.html" class="card-link">
+                  <span>Find A Home</span>
+                  <ion-icon name="arrow-forward-outline"></ion-icon>
+                </a>
+
+              </div>
+            </li>
+
+            <li>
+              <div class="service-card">
+
+                <div class="card-icon">
+                  <img src="./assets/images/service-3.png" alt="Service icon">
+                </div>
+
+                <h3 class="h3 card-title">
+                  <a href="sell.html">Sell a home</a>
+                </h3>
+
+                <p class="card-text">
+                  over 1 million+ homes for sale available on the website, we can match you with a house you will want
+                  to call home.
+                </p>
+
+                <a href="sell.html" class="card-link">
+                  <span>Find A Home</span>
+                  <ion-icon name="arrow-forward-outline"></ion-icon>
+                </a>
+
+              </div>
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+      <!-- PROPERTY -->
+      <section class="property" id="property">
+        <div class="container">
+
+          <p class="section-subtitle">Properties</p>
+
+          <h2 class="h2 section-title">Featured Listings</h2>
+
+          <ul class="property-list has-scrollbar" id="propertyList">
+            <!-- Properties will be dynamically loaded -->
+          </ul>
+
+        </div>
+      </section>
+
+      <!-- FEATURES/AMENITIES -->
+      <section class="features">
+        <div class="container">
+
+          <p class="section-subtitle">Our Aminities</p>
+
+          <h2 class="h2 section-title">Building Aminities</h2>
+
+          <ul class="features-list">
+
+            <li>
+              <a href="amenities.html?type=parking" class="features-card">
+                <div class="card-icon">
+                  <ion-icon name="car-sport-outline"></ion-icon>
+                </div>
+                <h3 class="card-title">Parking Space</h3>
+                <div class="card-btn">
+                  <ion-icon name="arrow-forward-outline"></ion-icon>
+                </div>
+              </a>
+            </li>
+
+            <li>
+              <a href="amenities.html?type=pool" class="features-card">
+                <div class="card-icon">
+                  <ion-icon name="water-outline"></ion-icon>
+                </div>
+                <h3 class="card-title">Swimming Pool</h3>
+                <div class="card-btn">
+                  <ion-icon name="arrow-forward-outline"></ion-icon>
+                </div>
+              </a>
+            </li>
+
+            <li>
+              <a href="amenities.html?type=security" class="features-card">
+                <div class="card-icon">
+                  <ion-icon name="shield-checkmark-outline"></ion-icon>
+                </div>
+                <h3 class="card-title">Private Security</h3>
+                <div class="card-btn">
+                  <ion-icon name="arrow-forward-outline"></ion-icon>
+                </div>
+              </a>
+            </li>
+
+            <li>
+              <a href="amenities.html?type=medical" class="features-card">
+                <div class="card-icon">
+                  <ion-icon name="fitness-outline"></ion-icon>
+                </div>
+                <h3 class="card-title">Medical Center</h3>
+                <div class="card-btn">
+                  <ion-icon name="arrow-forward-outline"></ion-icon>
+                </div>
+              </a>
+            </li>
+
+            <li>
+              <a href="amenities.html?type=library" class="features-card">
+                <div class="card-icon">
+                  <ion-icon name="library-outline"></ion-icon>
+                </div>
+                <h3 class="card-title">Library Area</h3>
+                <div class="card-btn">
+                  <ion-icon name="arrow-forward-outline"></ion-icon>
+                </div>
+              </a>
+            </li>
+
+            <li>
+              <a href="amenities.html?type=beds" class="features-card">
+                <div class="card-icon">
+                  <ion-icon name="bed-outline"></ion-icon>
+                </div>
+                <h3 class="card-title">King Size Beds</h3>
+                <div class="card-btn">
+                  <ion-icon name="arrow-forward-outline"></ion-icon>
+                </div>
+              </a>
+            </li>
+
+            <li>
+              <a href="amenities.html?type=smart" class="features-card">
+                <div class="card-icon">
+                  <ion-icon name="home-outline"></ion-icon>
+                </div>
+                <h3 class="card-title">Smart Homes</h3>
+                <div class="card-btn">
+                  <ion-icon name="arrow-forward-outline"></ion-icon>
+                </div>
+              </a>
+            </li>
+
+            <li>
+              <a href="amenities.html?type=playground" class="features-card">
+                <div class="card-icon">
+                  <ion-icon name="football-outline"></ion-icon>
+                </div>
+                <h3 class="card-title">Kid's Playland</h3>
+                <div class="card-btn">
+                  <ion-icon name="arrow-forward-outline"></ion-icon>
+                </div>
+              </a>
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+      <!-- BLOG -->
+      <section class="blog" id="blog">
+        <div class="container">
+
+          <p class="section-subtitle">News & Blogs</p>
+
+          <h2 class="h2 section-title">Latest News Feeds</h2>
+
+          <ul class="blog-list has-scrollbar">
+
+            <li>
+              <div class="blog-card">
+
+                <figure class="card-banner">
+                  <img src="./assets/images/blog-1.png" alt="The Most Inspiring Interior Design Of 2021" class="w-100">
+                </figure>
+
+                <div class="card-content">
+
+                  <div class="card-meta">
+                    <a href="#" class="card-meta-wrapper">
+                      <ion-icon name="person"></ion-icon>
+                      <p class="card-meta-text">by Admin</p>
+                    </a>
+
+                    <div class="card-meta-wrapper">
+                      <ion-icon name="calendar"></ion-icon>
+                      <time datetime="2025-01-15" class="card-meta-text">Jan 15, 2025</time>
+                    </div>
+                  </div>
+
+                  <h3 class="h3 blog-title">
+                    <a href="blog-detail.html?id=1">The Most Inspiring Interior Design Of 2025</a>
+                  </h3>
+
+                  <p class="blog-text">
+                    Discover the latest trends in interior design that are shaping modern homes this year.
+                  </p>
+
+                  <a href="blog-detail.html?id=1" class="blog-link-btn">
+                    <span>Read More</span>
+                    <ion-icon name="arrow-forward-outline"></ion-icon>
+                  </a>
+
+                </div>
+
+              </div>
+            </li>
+
+            <li>
+              <div class="blog-card">
+
+                <figure class="card-banner">
+                  <img src="./assets/images/blog-2.jpg" alt="Recent Commercial Real Estate Transactions" class="w-100">
+                </figure>
+
+                <div class="card-content">
+
+                  <div class="card-meta">
+                    <a href="#" class="card-meta-wrapper">
+                      <ion-icon name="person"></ion-icon>
+                      <p class="card-meta-text">by Admin</p>
+                    </a>
+
+                    <div class="card-meta-wrapper">
+                      <ion-icon name="calendar"></ion-icon>
+                      <time datetime="2025-01-10" class="card-meta-text">Jan 10, 2025</time>
+                    </div>
+                  </div>
+
+                  <h3 class="h3 blog-title">
+                    <a href="blog-detail.html?id=2">Recent Commercial Real Estate Transactions</a>
+                  </h3>
+
+                  <p class="blog-text">
+                    Analysis of the biggest commercial property deals and what they mean for the market.
+                  </p>
+
+                  <a href="blog-detail.html?id=2" class="blog-link-btn">
+                    <span>Read More</span>
+                    <ion-icon name="arrow-forward-outline"></ion-icon>
+                  </a>
+
+                </div>
+
+              </div>
+            </li>
+
+            <li>
+              <div class="blog-card">
+
+                <figure class="card-banner">
+                  <img src="./assets/images/blog-3.jpg" alt="Renovating a Living Room? Experts Share Their Secrets" class="w-100">
+                </figure>
+
+                <div class="card-content">
+
+                  <div class="card-meta">
+                    <a href="#" class="card-meta-wrapper">
+                      <ion-icon name="person"></ion-icon>
+                      <p class="card-meta-text">by Admin</p>
+                    </a>
+
+                    <div class="card-meta-wrapper">
+                      <ion-icon name="calendar"></ion-icon>
+                      <time datetime="2025-01-05" class="card-meta-text">Jan 05, 2025</time>
+                    </div>
+                  </div>
+
+                  <h3 class="h3 blog-title">
+                    <a href="blog-detail.html?id=3">Renovating a Living Room? Experts Share Their Secrets</a>
+                  </h3>
+
+                  <p class="blog-text">
+                    Professional tips and tricks to transform your living space on any budget.
+                  </p>
+
+                  <a href="blog-detail.html?id=3" class="blog-link-btn">
+                    <span>Read More</span>
+                    <ion-icon name="arrow-forward-outline"></ion-icon>
+                  </a>
+
+                </div>
+
+              </div>
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta">
+        <div class="container">
+
+          <div class="cta-card">
+            <div class="card-content">
+              <h2 class="h2 card-title">Looking for a dream home?</h2>
+              <p class="card-text">We can help you realize your dream of a new home</p>
+            </div>
+
+            <a href="dream-home.html" class="btn cta-btn">
+              <span>Explore Properties</span>
+              <ion-icon name="arrow-forward-outline"></ion-icon>
+            </a>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="contact" id="contact">
+        <div class="container">
+
+          <p class="section-subtitle">Contact Us</p>
+
+          <h2 class="h2 section-title">Get In Touch</h2>
+
+          <div class="contact-content">
+            
+            <div class="contact-info">
+              <div class="info-item">
+                <ion-icon name="location-outline"></ion-icon>
+                <div>
+                  <h3>Address</h3>
+                  <p>123 Main Street, Los Angeles, CA 90001</p>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <ion-icon name="call-outline"></ion-icon>
+                <div>
+                  <h3>Phone</h3>
+                  <p>+1 (555) 123-4567</p>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <ion-icon name="mail-outline"></ion-icon>
+                <div>
+                  <h3>Email</h3>
+                  <p>info@homeverse.com</p>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <ion-icon name="time-outline"></ion-icon>
+                <div>
+                  <h3>Working Hours</h3>
+                  <p>Mon - Fri: 9:00 AM - 6:00 PM</p>
+                </div>
+              </div>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+              <div class="form-row">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+              </div>
+              
+              <div class="form-row">
+                <input type="tel" name="phone" placeholder="Your Phone" required>
+                <input type="text" name="subject" placeholder="Subject" required>
+              </div>
+              
+              <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+              
+              <button type="submit" class="btn">Send Message</button>
+            </form>
+
+          </div>
+
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <img src="./assets/images/logo.png" alt="Homeverse logo">
+          </a>
+          <p class="footer-text">
+            We help you find the perfect home with personalized listings and trusted local agents.
+          </p>
+        </div>
+
+        <div class="footer-link-box">
+          <ul class="footer-list">
+            <li><p class="footer-list-title">Quick Links</p></li>
+            <li><a href="#home" class="footer-link">Home</a></li>
+            <li><a href="#about" class="footer-link">About</a></li>
+            <li><a href="#service" class="footer-link">Services</a></li>
+            <li><a href="#property" class="footer-link">Properties</a></li>
+          </ul>
+
+          <ul class="footer-list">
+            <li><p class="footer-list-title">Services</p></li>
+            <li><a href="buy.html" class="footer-link">Buy Home</a></li>
+            <li><a href="rent.html" class="footer-link">Rent Home</a></li>
+            <li><a href="sell.html" class="footer-link">Sell Home</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">
+          &copy; 2025 Homeverse. All Rights Reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ENQUIRY MODAL -->
+  <div class="enquiry-modal" id="enquiryModal" aria-hidden="true">
+    <div class="enquiry-modal-panel">
+      <button class="enquiry-close" id="enquiryCloseBtn" aria-label="Close">×</button>
+      <h3>Make An Enquiry</h3>
+      <p style="color: var(--cadet); margin-bottom: 20px;">Fill out the form below and we'll get back to you shortly.</p>
+      
+      <form id="enquiryForm">
+        <label>Your Name *
+          <input type="text" name="name" required>
+        </label>
+        
+        <label>Your Email *
+          <input type="email" name="email" required>
+        </label>
+        
+        <label>Phone Number *
+          <input type="tel" name="phone" required>
+        </label>
+        
+        <label>Message *
+          <textarea name="message" rows="4" required></textarea>
+        </label>
+        
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+          <button type="submit" class="btn" style="flex: 1;">Submit Enquiry</button>
+          <button type="button" class="btn" id="enquiryCancelBtn" style="flex: 1; background: var(--cadet);">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- LOGIN/SIGNUP MODAL -->
+  <div class="auth-modal" id="authModal" aria-hidden="true">
+    <div class="auth-modal-panel">
+      <button class="auth-close" id="authCloseBtn" aria-label="Close">×</button>
+      
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="authTabLogin">Login</button>
+        <button class="auth-tab" id="authTabSignup">Sign Up</button>
+      </div>
+      
+      <!-- Login Form -->
+      <form id="authLoginForm" style="display: block;">
+        <h3 style="margin-bottom: 15px;">Welcome Back</h3>
+        <label>Email
+          <input type="email" name="email" required>
+        </label>
+        <label>Password
+          <input type="password" name="password" required>
+        </label>
+        <button type="submit" class="btn" style="width: 100%; margin-top: 15px;">Login</button>
+      </form>
+      
+      <!-- Signup Form -->
+      <form id="authSignupForm" style="display: none;">
+        <h3 style="margin-bottom: 15px;">Create Account</h3>
+        <label>Full Name
+          <input type="text" name="name" required>
+        </label>
+        <label>Email
+          <input type="email" name="email" required>
+        </label>
+        <label>Password
+          <input type="password" name="password" required>
+        </label>
+        <button type="submit" class="btn" style="width: 100%; margin-top: 15px;">Sign Up</button>
+      </form>
+      
+      <p id="authMsg" style="margin-top: 15px; text-align: center; color: #b00;"></p>
+    </div>
+  </div>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script src="./assets/js/script.js"></script>
+  <script src="./assets/js/properties.js"></script>
+
+</body>
+
+</html>
